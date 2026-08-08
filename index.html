@@ -1,10 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MJTX97M6NY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MJTX97M6NY');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>資金計画まるみえシート｜HEALTH ARCHI</title>
 <meta name="description" content="木造在来工法の注文住宅で、土地から引っ越しまでに必要なお金を7つの質問だけで見える化します。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"資金計画まるみえシート","url":"https://healtharchi.github.io/shikin-keikaku/","applicationCategory":"FinanceApplication","operatingSystem":"Webブラウザ","description":"注文住宅で土地から引っ越しまでにかかるお金を、7つの質問だけで見える化。登録不要・データはブラウザ内のみ。","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"HEALTH ARCHI","url":"https://healtharchi.com/"}}</script>
 <style>
 :root{
   --navy:#1B2B4B; --orange:#F08300; --orange-btn:#C85400;
@@ -183,7 +192,7 @@ details.opt .body{padding:24px}
 @media print{
   @page{size:A4;margin:14mm}
   body{background:#fff;font-size:11.5pt}
-  .hd,.wrap,.mask{display:none!important}
+  .hd,.wrap,.mask,footer,#ha-feedback,.ha-share{display:none!important}
   #sheet{display:block!important}
   .ps-hd{border-bottom:2px solid #1B2B4B;padding-bottom:6mm;margin-bottom:6mm}
   .ps-hd .ttl{font-size:16pt;font-weight:700;color:#1B2B4B}
@@ -500,7 +509,18 @@ details.opt .body{padding:24px}
   </div>
 </div>
 
-<script>
+<!-- HEALTH ARCHI 共通フッター（実験室・LINE導線） -->
+<footer style="background:#1B2B4B;color:#FFFFFF;text-align:center;padding:24px 16px;font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;font-size:15px;line-height:2;">
+  <div style="font-weight:700;margin-bottom:4px;">HEALTH <span style="color:#F08300;">ARCHI</span> 実験室の無料ツール</div>
+  <div>
+    <a href="https://healtharchi.com/tools" style="color:#FFFFFF;text-decoration:underline;margin:0 12px;">他の無料ツールを見る</a>
+    <a href="https://line.me/R/ti/p/@045hrvke" onclick="try{gtag('event','line_click',{'tool_name':'shikin-keikaku'});}catch(e){}" style="color:#F08300;text-decoration:underline;font-weight:700;margin:0 12px;">新ツールの先行案内をLINEで受け取る</a>
+  </div>
+</footer>
+<script src="https://healtharchi.com/feedback.js" data-tool="T016_shikin-keikaku" defer></script>
+<script src="https://healtharchi.com/share.js" defer></script>
+
+<script id="app">
 "use strict";
 /* =========================================================
    資金計画まるみえシート v1.0

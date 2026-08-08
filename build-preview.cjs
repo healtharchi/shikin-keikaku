@@ -21,8 +21,16 @@ const guide = read('guide.html');
 
 const style = pick(idx, 'style');
 const guideStyle = pick(guide, 'style');
-const script = pick(idx, 'script');
-let body = pick(idx, 'body').replace(/<script[\s\S]*?<\/script>/i, '');
+
+// 本体スクリプトは id="app" で特定する（headのGAタグを拾わないため）
+const appM = idx.match(/<script id="app">([\s\S]*?)<\/script>/i);
+if (!appM) throw new Error('本体スクリプト <script id="app"> が見つかりません');
+const script = appM[1];
+
+// bodyからは script を全部落とす（GA・feedback.js・share.js＝Artifactでは全遮断されるため）
+let body = pick(idx, 'body').replace(/<script[\s\S]*?<\/script>/gi, '');
+// 共通フッター（外部リンク・LINE導線）もプレビューでは不要なので落とす
+body = body.replace(/<!-- HEALTH ARCHI 共通フッター[\s\S]*?<\/footer>/i, '');
 
 // ガイド本文（.wrap の中身）を取り出し、戻るリンクは閉じるボタンに置き換える
 const gm = guide.match(/<div class="wrap">([\s\S]*?)<\/div>\s*<\/body>/i);
