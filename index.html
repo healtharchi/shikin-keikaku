@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資金計画まるみえシート｜HEALTH ARCHI</title>
+<meta name="description" content="木造在来工法の注文住宅で、土地から引っ越しまでに必要なお金を7つの質問だけで見える化します。">
+<style>
+:root{
+  --navy:#1B2B4B; --orange:#F08300; --orange-btn:#C85400;
+  --s50:#F8FAFC; --s200:#E2E8F0; --s300:#CBD5E1; --s400:#94A3B8;
+  --s500:#64748B; --s700:#334155; --s800:#1E293B;
+  --red:#B91C1C; --green:#15803D; --amber:#B45309;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;
+  background:var(--s50); color:var(--s800); font-size:18px; line-height:1.6;
+}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== ヘッダー ===== */
+.hd{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hd .logo{font-size:18px;font-weight:700;letter-spacing:.02em}
+.hd .logo em{color:var(--orange);font-style:normal}
+.hd .logo span{font-weight:400;opacity:.9;font-size:16px}
+.hd a.guide{color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:0 14px;font-size:14px;white-space:nowrap;min-height:48px;display:inline-flex;align-items:center}
+.hd a.guide:hover{background:rgba(255,255,255,.12)}
+
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+
+/* ===== 共通パーツ ===== */
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(16,24,40,.06);margin-bottom:24px}
+.card.tight{padding:16px}
+h1{font-size:24px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:8px}
+h2{font-size:20px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:12px}
+h3{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+p.lead{color:var(--s700);margin-bottom:8px}
+.note{font-size:14px;color:var(--s500)}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+
+button{font-family:inherit;font-size:18px;cursor:pointer}
+.btn{min-height:48px;border-radius:8px;border:none;padding:12px 24px;font-weight:700}
+.btn-main{background:var(--orange-btn);color:#fff;min-height:56px;width:100%}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{filter:brightness(1.2)}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn-ghost:hover{background:var(--s50)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-row .btn{flex:1 1 auto}
+.link-danger{color:var(--red);text-decoration:underline;background:none;border:none;font-size:16px;padding:8px 0}
+
+/* ===== 質問 ===== */
+.q{padding:24px 0;border-top:1px solid var(--s200)}
+.q:first-of-type{border-top:none;padding-top:8px}
+.q .qno{font-size:14px;color:var(--s500);font-weight:700;letter-spacing:.08em}
+.q .qt{font-size:20px;font-weight:700;color:var(--navy);margin:4px 0 4px}
+.q .qh{font-size:14px;color:var(--s500);margin-bottom:12px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{
+  flex:1 1 160px;min-height:56px;border-radius:8px;border:2px solid var(--s300);
+  background:#fff;color:var(--s800);font-weight:700;padding:10px 12px;line-height:1.35
+}
+.choices button small{display:block;font-size:13px;font-weight:400;color:var(--s500);margin-top:2px}
+.choices button:hover{border-color:var(--navy)}
+.choices button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.choices button[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+.choices.mini button{flex:1 1 90px;min-height:48px;font-size:16px}
+
+.money-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.money-in input{
+  font-family:inherit;font-size:24px;font-weight:700;color:var(--navy);
+  border:2px solid var(--s300);border-radius:8px;padding:10px 12px;width:190px;text-align:right;
+  font-variant-numeric:tabular-nums;background:#fff
+}
+.money-in input:focus{outline:none;border-color:var(--navy)}
+.money-in .unit{font-size:18px;font-weight:700;color:var(--s700)}
+.hint{font-size:14px;color:var(--s500);margin-top:8px}
+
+.inc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--s200);flex-wrap:wrap}
+.inc-row:first-child{border-top:none}
+.inc-row .nm{font-weight:700;color:var(--s800);flex:1 1 130px}
+.inc-row .choices{flex:2 1 300px}
+.inc-row .choices button{flex:1 1 70px;min-height:44px;font-size:15px;padding:8px 6px}
+
+/* ===== 結果：金額ブロック ===== */
+.hero{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(16,24,40,.06);margin-bottom:24px}
+.hero .lbl{font-size:16px;font-weight:700;color:var(--s700)}
+.hero .big{font-size:38px;font-weight:700;color:var(--navy);line-height:1.15;margin:4px 0}
+.hero .big span.u{font-size:20px;color:var(--s500);font-weight:700;margin-left:2px}
+.hero .band{margin-top:16px;padding-top:16px;border-top:1px solid var(--s200)}
+.hero .band .lbl2{font-size:16px;font-weight:700;color:var(--amber)}
+.hero .mid{font-size:28px;font-weight:700;color:var(--amber);line-height:1.2}
+.hero .mid span.u{font-size:16px;color:var(--s500);margin-left:2px}
+.hero .cnt{margin-top:16px;padding:12px 16px;background:var(--s50);border-radius:8px;font-size:18px;font-weight:700;color:var(--s800)}
+.hero .cnt em{font-style:normal;color:var(--amber);font-size:22px}
+.disclaimer{font-size:14px;color:var(--s500);margin-top:12px;line-height:1.55}
+
+/* ===== 内訳 ===== */
+.brk{width:100%;border-collapse:collapse}
+.brk td{padding:10px 0;border-top:1px solid var(--s200);vertical-align:top}
+.brk tr:first-child td{border-top:none}
+.brk td.nm{color:var(--s800)}
+.brk td.amt{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.brk td.amt small{display:block;font-weight:400;font-size:13px;color:var(--amber)}
+.bar{height:8px;border-radius:4px;background:var(--s200);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy)}
+
+/* ===== 確認事項 ===== */
+.chk{padding:16px 0;border-top:1px solid var(--s200)}
+.chk:first-of-type{border-top:none;padding-top:0}
+.chk .who{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--s500);border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.chk .who.k{background:var(--navy)}
+.chk .who.b{background:var(--amber)}
+.chk .who.c{background:var(--green)}
+.chk .qq{font-weight:700;color:var(--s800);line-height:1.55}
+.chk .why{font-size:14px;color:var(--s500);margin-top:4px}
+.more{font-size:16px;font-weight:700;color:var(--amber);margin-top:16px;padding-top:16px;border-top:1px solid var(--s200)}
+
+/* ===== 任意入力 ===== */
+details.opt{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.06);margin-bottom:16px;overflow:hidden}
+details.opt>summary{
+  list-style:none;cursor:pointer;padding:20px 24px;font-size:20px;font-weight:700;color:var(--navy);
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary .arw{font-size:14px;color:var(--s500);font-weight:400;white-space:nowrap}
+details.opt[open]>summary{border-bottom:1px solid var(--s200)}
+details.opt .body{padding:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;color:var(--s500);font-weight:700;margin-bottom:6px}
+.res-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--s200);flex-wrap:wrap}
+.res-line .k{font-weight:700;color:var(--s700)}
+.res-line .v{font-size:24px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.res-line .v.warn{color:var(--red)}
+.res-line .v.ok{color:var(--green)}
+
+/* ===== タイムライン ===== */
+.tl{position:relative;padding-left:28px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--s200)}
+.tl .st{position:relative;padding:14px 0}
+.tl .st:before{content:"";position:absolute;left:-24px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 2px var(--s200)}
+.tl .st .when{font-size:14px;font-weight:700;color:var(--s500)}
+.tl .st .what{font-weight:700;color:var(--s800)}
+.tl .st .amt{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.tl .st .amt small{font-weight:400;color:var(--s500);font-size:14px}
+.preloan{background:var(--s50);border-radius:8px;padding:16px;margin:16px 0}
+.preloan .t{font-size:16px;font-weight:700;color:var(--s700)}
+.preloan .n{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.preloan .cau{font-size:14px;color:var(--s700);margin-top:8px;line-height:1.55}
+
+/* ===== 明細 ===== */
+.det{width:100%;border-collapse:collapse;font-size:16px}
+.det th{text-align:left;font-size:13px;color:var(--s500);padding:6px 4px;border-bottom:2px solid var(--s200)}
+.det th.r,.det td.r{text-align:right}
+.det td{padding:10px 4px;border-bottom:1px solid var(--s200);vertical-align:middle}
+.det td.amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy)}
+.det input.ed{
+  font-family:inherit;font-size:16px;width:120px;text-align:right;padding:8px;border:2px solid var(--s300);
+  border-radius:8px;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700
+}
+.det input.ed:focus{outline:none;border-color:var(--navy)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.badge.m{background:var(--s200);color:var(--s700)}
+.badge.f{background:#DCFCE7;color:var(--green)}
+.badge.r{background:#FEF3C7;color:var(--amber)}
+.cat-h{font-weight:700;color:var(--navy);background:var(--s50)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{flex:1 1 auto;min-height:44px;border-radius:8px;border:2px solid var(--s300);background:#fff;color:var(--s700);font-weight:700;font-size:15px;padding:8px 10px}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ===== モーダル ===== */
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:#fff;border-radius:12px;padding:24px;max-width:460px;width:100%;box-shadow:0 20px 40px rgba(16,24,40,.25)}
+.modal h2{margin-bottom:8px}
+.hidden{display:none!important}
+
+/* ===== 印刷 ===== */
+#sheet{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11.5pt}
+  .hd,.wrap,.mask{display:none!important}
+  #sheet{display:block!important}
+  .ps-hd{border-bottom:2px solid #1B2B4B;padding-bottom:6mm;margin-bottom:6mm}
+  .ps-hd .ttl{font-size:16pt;font-weight:700;color:#1B2B4B}
+  .ps-hd .sub{font-size:9pt;color:#334155;margin-top:2mm;line-height:1.5}
+  .ps-blk{margin-bottom:7mm;page-break-inside:avoid}
+  .ps-blk h3{font-size:12pt;color:#1B2B4B;border-left:4px solid #F08300;padding-left:3mm;margin-bottom:3mm}
+  .ps-big{font-size:20pt;font-weight:700;color:#1B2B4B;font-variant-numeric:tabular-nums}
+  .ps-mid{font-size:12pt;font-weight:700;color:#B45309;font-variant-numeric:tabular-nums}
+  .ps-tbl{width:100%;border-collapse:collapse;font-size:10pt}
+  .ps-tbl td{padding:1.6mm 0;border-bottom:.3pt solid #CBD5E1}
+  .ps-tbl td.r{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .ps-li{padding:2mm 0;border-bottom:.3pt solid #CBD5E1;font-size:10pt}
+  .ps-li b{color:#1B2B4B}
+  .ps-ft{font-size:8.5pt;color:#64748B;border-top:.5pt solid #CBD5E1;padding-top:3mm;line-height:1.6}
+  .ps-sign{margin-top:4mm;font-size:9pt;color:#334155}
+  .ps-sign span{display:inline-block;border-bottom:.5pt solid #94A3B8;width:52mm;margin-left:3mm}
+}
+@media (max-width:420px){
+  .hero .big{font-size:32px}
+  .card{padding:16px}
+  details.opt>summary{padding:16px}
+  details.opt .body{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="logo">HEALTH <em>ARCHI</em> <span>｜資金計画まるみえシート</span></div>
+  <a class="guide" href="guide.html" target="_blank" rel="noopener">📖 使い方ガイド</a>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 入力（7問） ============ -->
+  <section id="scr-q">
+    <div class="card">
+      <h1>家づくりに必要なお金を、7つの質問で。</h1>
+      <p class="lead">土地さがしから引っ越しまで、建物の工事費以外にかかるお金を全部ひろって計算します。わからないものは「わからない」を選んでそのまま進めます。</p>
+      <p class="note">入力した内容はこの端末の中だけに保存されます（外部に送信されません）。</p>
+    </div>
+
+    <div class="card">
+      <div class="q">
+        <div class="qno">Q1</div>
+        <div class="qt">土地はどうしますか？</div>
+        <div class="choices" data-k="land">
+          <button data-v="buy">これから買う<small>土地さがしから</small></button>
+          <button data-v="own">もう持っている<small>相続・所有地に建てる</small></button>
+          <button data-v="rebuild">建て替える<small>今の家を壊して建てる</small></button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qno">Q2</div>
+        <div class="qt">建物の見積はありますか？</div>
+        <div class="qh">工務店から出ている「建物の工事費」を入れてください。</div>
+        <div class="choices" data-k="hasQuote">
+          <button data-v="yes">見積がある</button>
+          <button data-v="no">まだない<small>広さから仮に置きます</small></button>
+        </div>
+        <div id="q2a" class="mt16 hidden">
+          <div class="money-in">
+            <input id="in-building" type="text" inputmode="numeric" placeholder="2500" aria-label="建物の工事費（税込・万円）">
+            <span class="unit">万円（税込）</span>
+          </div>
+          <div class="hint">値引き後・消費税こみの金額を入れてください。</div>
+        </div>
+        <div id="q2b" class="mt16 hidden">
+          <div class="qh">だいたいの広さを選んでください（全国のめやす単価で仮に計算します）。</div>
+          <div class="choices mini" data-k="tsubo">
+            <button data-v="25">25坪</button><button data-v="30">30坪</button>
+            <button data-v="35">35坪</button><button data-v="40">40坪</button><button data-v="45">45坪</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q hidden" id="q3">
+        <div class="qno">Q3</div>
+        <div class="qt">土地の値段はいくらくらいですか？</div>
+        <div class="money-in">
+          <input id="in-land" type="text" inputmode="numeric" placeholder="1200" aria-label="土地の値段（万円）">
+          <span class="unit">万円</span>
+        </div>
+        <div class="hint">まだ決まっていなければ空のままで大丈夫です（未確認のお金として扱います）。</div>
+      </div>
+
+      <div class="q">
+        <div class="qno" id="q4no">Q4</div>
+        <div class="qt" id="q4t">こわす建物はありますか？</div>
+        <div class="choices" data-k="furuya">
+          <button data-v="yes">ある</button><button data-v="no">ない</button><button data-v="unknown">わからない</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qno" id="q5no">Q5</div>
+        <div class="qt">下水道はつながりますか？</div>
+        <div class="qh">その土地で、汚水を下水道に流せるかどうかです。</div>
+        <div class="choices" data-k="gesui">
+          <button data-v="yes">つながる</button><button data-v="johkaso">浄化槽が必要</button><button data-v="unknown">わからない</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qno" id="q6no">Q6</div>
+        <div class="qt">住宅ローンは使いますか？</div>
+        <div class="choices" data-k="loan">
+          <button data-v="yes">使う</button><button data-v="no">使わない</button><button data-v="unknown">まだ決めていない</button>
+        </div>
+      </div>
+
+      <div class="q" id="q7">
+        <div class="qno" id="q7no">Q7</div>
+        <div class="qt">見積に入っているものはどれですか？</div>
+        <div class="qh">同じお金を2回数えないための質問です。わからなければ「？」でOK。</div>
+        <div id="inc-rows"></div>
+      </div>
+
+      <div class="mt24">
+        <button class="btn btn-main" id="go">計算する</button>
+        <p class="note mt8" style="text-align:center">金額はすべて全国的なめやすです。特定の工務店の価格ではありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 結果 ============ -->
+  <section id="scr-r" class="hidden">
+
+    <div class="hero">
+      <div class="lbl" id="hero-lbl">いま金額に入っている費用</div>
+      <div class="big num"><span id="hero-base">－</span><span class="u">万円</span></div>
+      <div class="band" id="hero-band">
+        <div class="lbl2">このほかにかかる可能性のある費用</div>
+        <div class="mid num">＋<span id="hero-range">－</span><span class="u">万円</span></div>
+      </div>
+      <div class="cnt">まだ金額が確認できていないもの：<em id="hero-cnt">0</em> 件</div>
+      <p class="disclaimer">金額は<b>2026年時点の全国的なめやす</b>です。特定の工務店・金融機関の価格ではありません。この画面は価格保証書・融資判定書ではありません。</p>
+    </div>
+
+    <div class="card">
+      <h2>何にいくらかかるか</h2>
+      <table class="brk" id="brk"></table>
+      <p class="note mt16">オレンジの数字＝まだ幅がある費用です。実際の金額が決まったら「金額を直す」で入れかえられます。</p>
+      <p class="note mt8" id="borrow-assume"></p>
+    </div>
+
+    <div class="card">
+      <h2>最初に確認する<span id="chk-n">5</span>件</h2>
+      <p class="lead" style="font-size:16px">次の打ち合わせで、そのまま聞ける言葉にしてあります。</p>
+      <div id="chks" class="mt16"></div>
+      <div class="more" id="chk-more"></div>
+    </div>
+
+    <details class="opt" id="opt-funds">
+      <summary>用意できるお金と比べる<span class="arw">＋ 3つ入れるだけ</span></summary>
+      <div class="body">
+        <div class="field">
+          <label for="in-self">自己資金（貯金から出せる金額）</label>
+          <div class="money-in"><input id="in-self" type="text" inputmode="numeric" placeholder="500"><span class="unit">万円</span></div>
+        </div>
+        <div class="field">
+          <label for="in-gift">親などからの援助</label>
+          <div class="money-in"><input id="in-gift" type="text" inputmode="numeric" placeholder="0"><span class="unit">万円</span></div>
+        </div>
+        <div class="field">
+          <label for="in-borrow">借りる予定の金額（住宅ローン）</label>
+          <div class="money-in"><input id="in-borrow" type="text" inputmode="numeric" placeholder="3000"><span class="unit">万円</span></div>
+        </div>
+        <div id="funds-res" class="mt16"></div>
+      </div>
+    </details>
+
+    <details class="opt" id="opt-loan">
+      <summary>毎月の返済額を見る<span class="arw">＋ 借入の条件</span></summary>
+      <div class="body">
+        <div id="loan-need" class="note hidden">先に「用意できるお金と比べる」で借りる金額を入れてください。</div>
+        <div id="loan-form">
+          <div class="field">
+            <label>金利（年）</label>
+            <div class="money-in"><input id="in-rate" type="text" inputmode="decimal" value="1.0" style="width:120px"><span class="unit">％</span></div>
+            <p class="hint">変動金利のめやすです。銀行から提示された数字があればそれを入れてください。</p>
+          </div>
+          <div class="field">
+            <label>返す期間</label>
+            <div class="choices mini" data-k="years">
+              <button data-v="25">25年</button><button data-v="30">30年</button>
+              <button data-v="35">35年</button><button data-v="40">40年</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>ボーナス払い（年2回・1回あたり）</label>
+            <div class="money-in"><input id="in-bonus" type="text" inputmode="numeric" placeholder="0" style="width:150px"><span class="unit">万円</span></div>
+            <p class="hint">使わないなら空のままで大丈夫です。使う場合も1回5万円くらいまでが安心です。</p>
+          </div>
+          <div id="loan-res" class="mt16"></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="opt" id="opt-time">
+      <summary>お金を払う順番を見る<span class="arw">＋ ローンが入るのは最後</span></summary>
+      <div class="body">
+        <div class="preloan">
+          <div class="t">住宅ローンが入る前に、支払い時期が来る費用</div>
+          <div class="n num" id="pre-amt">－ 万円</div>
+          <p class="cau">これは<b>自己資金で払う額とは限りません</b>。つなぎ融資（先に一部を借りる仕組み）を使えるかどうかで変わります。工務店と銀行に必ず確認してください。</p>
+        </div>
+        <div class="tl" id="tl"></div>
+        <p class="note mt16">建物の工事費をいつ・いくら払うか（契約金・着工金・上棟金の割合）は工務店ごとに違います。下で割合を入れると金額が出ます。</p>
+        <div class="mt16" id="pay-split"></div>
+      </div>
+    </details>
+
+    <details class="opt" id="opt-detail">
+      <summary>金額を直す・内訳を見る<span class="arw">＋ 実際の金額が出たら</span></summary>
+      <div class="body">
+        <p class="lead" style="font-size:16px">見積や請求で決まった金額を入れると、「めやす」から「確定」に変わり、幅がなくなります。</p>
+        <div class="tabs" id="det-tabs"></div>
+        <table class="det" id="det"></table>
+        <div class="mt16">
+          <button class="btn btn-ghost" id="add-opt">太陽光・蓄電池などを追加する</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="card">
+      <h2>持ち帰る・保存する</h2>
+      <div class="btn-row">
+        <button class="btn btn-main" id="print">A4で印刷する（施主にお渡し用）</button>
+      </div>
+      <div class="btn-row mt16">
+        <button class="btn btn-navy" id="save-file">ファイルに書き出す</button>
+        <button class="btn btn-ghost" id="load-file">ファイルから読み込む</button>
+        <button class="btn btn-ghost" id="back">質問に戻る</button>
+      </div>
+      <p class="note mt16">別の端末（スマホなど）で続きを見るときは、書き出したファイルを読み込んでください。</p>
+      <div class="mt24" style="text-align:right">
+        <button class="link-danger" id="wipe">この端末からデータを消して終わる</button>
+      </div>
+      <input type="file" id="file-in" accept=".json,application/json" class="hidden">
+    </div>
+  </section>
+</div>
+
+<!-- ============ 印刷用A4（画面には出ない） ============ -->
+<div id="sheet">
+  <div class="ps-hd">
+    <div class="ttl">資金計画のめやす</div>
+    <div class="sub">
+      この書類は<b>価格保証書・融資判定書ではありません</b>。金額は2026年時点の全国的なめやすを含み、特定の工務店・金融機関の価格ではありません。<br>
+      作成：<span id="ps-date"></span>／作成ツール：HEALTH ARCHI 資金計画まるみえシート
+    </div>
+  </div>
+
+  <div class="ps-blk">
+    <h3>1. いま分かっている金額</h3>
+    <div class="ps-big"><span id="ps-base"></span> 万円</div>
+    <div class="ps-mid mt8">このほかにかかる可能性：＋<span id="ps-range"></span> 万円／金額が確認できていないもの <span id="ps-cnt"></span> 件</div>
+    <table class="ps-tbl mt8" id="ps-brk"></table>
+  </div>
+
+  <div class="ps-blk">
+    <h3>2. まだ金額に入っていない確認事項</h3>
+    <div id="ps-chk"></div>
+    <div class="mt8" id="ps-chk-more" style="font-size:9.5pt;color:#B45309;font-weight:700"></div>
+  </div>
+
+  <div class="ps-blk">
+    <h3>3. 次に確認すること</h3>
+    <div id="ps-next"></div>
+  </div>
+
+  <div class="ps-ft">
+    住宅ローンが入る前に支払い時期が来る費用：<b><span id="ps-pre"></span> 万円</b>（自己資金で払う額とは限りません。つなぎ融資等の取り扱いを工務店・金融機関にご確認ください）<br>
+    <span id="ps-assume"></span>
+    このシートは、必要なお金の抜け漏れを一緒に確認するためのものです。融資の可否・借入額の妥当性を判断するものではありません。
+    <div class="ps-sign">お名前<span></span>　ご担当<span></span></div>
+  </div>
+</div>
+
+<!-- ============ 起動時モーダル ============ -->
+<div class="mask hidden" id="mask-resume">
+  <div class="modal">
+    <h2>前回の続きがあります</h2>
+    <p class="lead">この端末に、前に入力した内容が保存されています。</p>
+    <p class="note" id="resume-when"></p>
+    <div class="btn-row mt24">
+      <button class="btn btn-navy" id="btn-resume">続きから見る</button>
+      <button class="btn btn-ghost" id="btn-fresh">新しく始める</button>
+    </div>
+    <p class="note mt16">別のお客様の分を始めるときは「新しく始める」を選んでください。</p>
+  </div>
+</div>
+
+<div class="mask hidden" id="mask-wipe">
+  <div class="modal">
+    <h2>データを消します</h2>
+    <p class="lead">この端末に保存された入力内容を消します。元にもどせません。</p>
+    <p class="note">必要なら先に「ファイルに書き出す」で保存してください。</p>
+    <div class="btn-row mt24">
+      <button class="btn btn-ghost" id="wipe-cancel">やめる</button>
+      <button class="btn btn-navy" id="wipe-ok" style="background:#B91C1C">消す</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask hidden" id="mask-broken">
+  <div class="modal">
+    <h2 style="color:#B91C1C">保存データが読めませんでした</h2>
+    <p class="lead">こわれた保存データを見つけたので、別の場所に取っておきました。</p>
+    <p class="note" id="broken-key"></p>
+    <div class="btn-row mt24"><button class="btn btn-navy" id="broken-ok">わかりました</button></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================
+   資金計画まるみえシート v1.0
+   設計の憲法（要件定義v2.0）
+   1. 58項目は画面に出さない（入力は7問だけ）
+   2. 仮定値で計算結果のフリをしない（未入力のものは出さない）
+   3. 未確認を隠さない（計上済みと未確認を同格で見せる）
+   4. すべて全国的なめやす（特定の工務店の価格ではない）
+   5. 複雑にしない
+   ========================================================= */
+
+const KEY = 'ha_shikin_v1';
+const MAN = 10000; // 万円→円
+
+/* ---------- 状態 ---------- */
+const A = {
+  land:null, hasQuote:null, building:null, tsubo:35, landCost:null,
+  furuya:null, gesui:null, loan:null,
+  inc:{jiban:null, kakunin:null, shomei:null, curtain:null, gaikou:null},
+  level:'std',
+  extras:{solar:false, battery:false, chouki:false},
+  ov:{},                       // 実額の上書き {id: 円}
+  funds:{self:null, gift:null, borrow:null},
+  terms:{rate:'1.0', years:35, bonus:null},
+  split:{contract:null, start:null, jotoh:null}
+};
+
+/* ---------- 小物 ---------- */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const man = yen => Math.round((yen||0)/MAN);
+const fmt = n => (n||0).toLocaleString('ja-JP');
+const fman = yen => fmt(man(yen));
+const numOf = v => { const n = String(v??'').replace(/[^0-9.]/g,''); return n===''?null:Number(n); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 建物工事費（円） */
+function buildingYen(){
+  if (A.hasQuote === 'yes') return (A.building ? A.building*MAN : 0);
+  if (A.hasQuote === 'no')  return (A.tsubo||35) * 82 * MAN; // 全国めやす 坪82万円（税込）
+  return 0;
+}
+function landYen(){ return A.landCost ? A.landCost*MAN : 0; }
+
+/* 借入額（円）：入力があれば実額、無ければ null（＝仮定しない） */
+function borrowYen(){ return A.funds.borrow ? A.funds.borrow*MAN : null; }
+/* ローン系費用の計算に使う基準額。実額が無いときは「計上済み総額」を仮置きし、必ず画面に明示する */
+let borrowBase = 0;
+
+/* 印紙税（売買・請負・金消） */
+function inshi(amount, kind){
+  const a = amount;
+  if (!a) return 0;
+  if (kind === 'loan'){ // 金銭消費貸借（軽減なし）
+    if (a <= 10000000) return 10000;
+    if (a <= 50000000) return 20000;
+    return 60000;
+  }
+  // 売買・請負（軽減措置）
+  if (a <= 5000000)   return 500;
+  if (a <= 10000000)  return 5000;
+  if (a <= 50000000)  return 10000;
+  if (a <= 100000000) return 30000;
+  return 60000;
+}
+
+/* =========================================================
+   費用マスター（58項目）— 画面には出さない裏側の計算表
+   kind: 'fixed'（計上）/ 'range'（未確認の幅）/ 'note'（金額化しない確認事項）/ 'skip'
+   ========================================================= */
+function buildItems(){
+  const B = buildingYen(), L = landYen();
+  const lv = A.level;                                  // 'low' | 'std' | 'high'
+  const bud = (low, std, high) => lv==='low'?low : lv==='high'?high : std;
+  const useLoan = (A.loan === 'yes' || A.loan === 'unknown');
+  const items = [];
+  const add = o => items.push(o);
+
+  /* --- 見積範囲の固定3処理 ---
+     含む(in)→別枠0円 ／ 含まない(out)→標準枠を計上 ／ わからない(unknown)→未確認幅へ */
+  const scope = (key, id, name, cat, yen, timing, preLoan, q, why) => {
+    const v = A.inc[key];
+    if (v === 'in')  return; // 別枠0円＝計上しない
+    if (v === 'out' || A.hasQuote === 'no') add({id,name,cat,kind:'fixed',yen,timing,preLoan});
+    else add({id,name,cat,kind:'range',min:0,max:yen,timing,preLoan,q,why});
+  };
+
+  /* ===== ① 土地 ===== */
+  if (A.land === 'buy'){
+    if (L) add({id:'land_price',name:'土地の代金',cat:'土地',kind:'fixed',yen:L,timing:'settle',preLoan:true});
+    else   add({id:'land_price',name:'土地の代金',cat:'土地',kind:'note',timing:'settle',preLoan:true,
+                q:'候補の土地の価格はいくらですか？（値引き後の売買金額）',why:'土地代が未入力のため、総額に入っていません',who:'k'});
+    add({id:'tetsuke',name:'土地の手付金（契約のときに現金で）',cat:'土地',kind:'note',timing:'contract',preLoan:true,
+         q:'契約のときに払う手付金はいくらですか？現金で用意が必要ですか？',
+         why:'土地代の5〜10％を、契約のときに現金で払うのが一般的です（土地代の一部なので総額には足していません）',who:'k'});
+    add({id:'chukai',name:'仲介手数料',cat:'土地',kind:'fixed',yen:Math.round((L*0.03+60000)*1.1),timing:'contract',preLoan:true});
+    add({id:'inshi_bai',name:'売買契約書の印紙代',cat:'土地',kind:'fixed',yen:inshi(L,'bai'),timing:'contract',preLoan:true});
+    add({id:'toki_iten',name:'土地の名義変更（登録免許税）',cat:'土地',kind:'fixed',yen:Math.round(L*0.7*0.015),timing:'settle',preLoan:true});
+    add({id:'shiho_iten',name:'土地の名義変更（司法書士）',cat:'土地',kind:'fixed',yen:100000,timing:'settle',preLoan:true});
+    add({id:'kotei_sei',name:'固定資産税の精算金（売主へ日割り）',cat:'土地',kind:'fixed',yen:Math.round(L*0.7*0.017*0.5),timing:'settle',preLoan:true});
+    add({id:'sokuryo',name:'測量・境界の確定',cat:'土地',kind:'range',min:0,max:600000,timing:'contract',preLoan:true,
+         q:'境界ははっきりしていますか？測量は売主負担ですか？',why:'必要になると数十万円かかります',who:'k'});
+    add({id:'zousei',name:'造成・高低差の工事',cat:'土地',kind:'note',timing:'start',preLoan:true,
+         q:'この土地に、造成や擁壁（土留め）の工事は必要ですか？',why:'土地の形で金額が大きく変わるため、金額に入れていません',who:'k'});
+    add({id:'nouchi',name:'農地転用・開発許可の手続き',cat:'土地',kind:'note',timing:'contract',preLoan:true,
+         q:'この土地に、農地転用や開発許可の手続きは必要ですか？',why:'必要な場合は費用と数か月の時間がかかります',who:'c'});
+  }
+  if (A.land === 'rebuild'){
+    add({id:'karizumai',name:'仮住まいの家賃',cat:'引っ越し・入居',kind:'range',min:300000,max:1200000,timing:'start',preLoan:true,
+         q:'工事のあいだ、どこに何か月住みますか？',why:'建て替えは仮住まいの家賃が必ずかかります',who:'k'});
+    add({id:'hikkoshi2',name:'引っ越し（仮住まいへ・1回目）',cat:'引っ越し・入居',kind:'fixed',yen:bud(80000,150000,250000),timing:'start',preLoan:true});
+  }
+
+  /* ===== ② 建物本体 ===== */
+  add({id:'building',name:A.hasQuote==='yes'?'建物の工事費（見積の金額）':'建物の工事費（広さからの仮の金額）',
+       cat:'建物',kind:'fixed',yen:B,timing:'split',preLoan:false,
+       badge:A.hasQuote==='yes'?'見積':'めやす'});
+  add({id:'inshi_uke',name:'工事請負契約書の印紙代',cat:'建物',kind:'fixed',yen:inshi(B,'uke'),timing:'contract',preLoan:true});
+
+  /* ===== ③ 地盤・インフラ ===== */
+  scope('jiban','jiban_chosa','地盤調査','付帯工事',70000,'start',true,
+        '地盤調査の費用は建物の見積に入っていますか？','入っていないと数万円が別にかかります');
+  add({id:'jiban_kairyo',name:'地盤の補強工事',cat:'付帯工事',kind:'range',min:0,max:1500000,timing:'start',preLoan:true,
+       q:'地盤調査の結果はいつ出ますか？補強が要る場合の目安はいくらですか？',why:'調査するまで誰にも分かりません。0円のことも150万円のこともあります',who:'k'});
+  add({id:'hikikomi',name:'水道・下水の引き込み工事',cat:'付帯工事',kind:'range',min:0,max:800000,timing:'start',preLoan:true,
+       q:'水道と下水の本管は敷地の前まで来ていますか？引き込み工事は見積に入っていますか？',why:'道路から引き込む場合、数十万円かかります',who:'k'});
+  if (A.gesui === 'johkaso') add({id:'johkaso',name:'浄化槽の設置',cat:'付帯工事',kind:'fixed',yen:800000,timing:'start',preLoan:true});
+  else if (A.gesui === 'unknown') add({id:'johkaso',name:'浄化槽の設置',cat:'付帯工事',kind:'range',min:0,max:800000,timing:'start',preLoan:true,
+       q:'この土地は下水道につながりますか？浄化槽が必要ですか？',why:'浄化槽が必要だと80万円ほどかかります',who:'c'});
+  add({id:'suido_kanyu',name:'水道の加入金（自治体へ）',cat:'付帯工事',kind:'range',min:0,max:400000,timing:'start',preLoan:true,
+       q:'この市区町村に水道の加入金（分担金）はありますか？いくらですか？',why:'自治体によって0円〜40万円と大きく違います',who:'c'});
+
+  /* ===== 解体 ===== */
+  if (A.land === 'rebuild' || A.furuya === 'yes')
+    add({id:'kaitai',name:'今ある建物の解体',cat:'付帯工事',kind:'fixed',yen:900000,timing:'start',preLoan:true});
+  else if (A.furuya === 'unknown')
+    add({id:'kaitai',name:'今ある建物の解体',cat:'付帯工事',kind:'range',min:0,max:1200000,timing:'start',preLoan:true,
+         q:'敷地に解体が必要な建物や物置・ブロック塀はありますか？',why:'木造30坪でおよそ60〜120万円かかります',who:'k'});
+
+  /* ===== ④ 外構・設備 ===== */
+  scope('gaikou','gaikou','外構工事（駐車場・門・塀）','付帯工事',bud(800000,1800000,3000000),'complete',false,
+        '外構工事は建物の見積に入っていますか？','入っていないと100〜300万円が別にかかります');
+  scope('curtain','curtain','カーテン・ブラインド','付帯工事',bud(150000,300000,500000),'complete',false,
+        'カーテンは見積に入っていますか？','入っていないと20〜50万円が別にかかります');
+  scope('shomei','shomei','照明器具','付帯工事',bud(150000,250000,400000),'complete',false,
+        '照明器具は見積に入っていますか？','入っていないと15〜40万円が別にかかります');
+  add({id:'aircon',name:'エアコン',cat:'付帯工事',kind:'fixed',yen:bud(150000,350000,700000),timing:'complete',preLoan:false});
+  add({id:'antenna',name:'テレビアンテナ・ネット配線',cat:'付帯工事',kind:'fixed',yen:bud(50000,80000,150000),timing:'complete',preLoan:false});
+  if (A.extras.solar)   add({id:'solar',name:'太陽光発電',cat:'付帯工事',kind:'fixed',yen:1400000,timing:'jotoh',preLoan:false});
+  if (A.extras.battery) add({id:'battery',name:'蓄電池',cat:'付帯工事',kind:'fixed',yen:1400000,timing:'jotoh',preLoan:false});
+
+  /* ===== ⑤ 申請・登記 ===== */
+  scope('kakunin','kakunin','建築確認申請の手数料','諸費用',40000,'start',true,
+        '建築確認申請の手数料は見積に入っていますか？','数万円ですが別途のことがあります');
+  if (A.extras.chouki) add({id:'chouki',name:'長期優良住宅などの認定申請',cat:'諸費用',kind:'fixed',yen:150000,timing:'start',preLoan:true});
+  add({id:'hyodai',name:'建物の登記（表題・土地家屋調査士）',cat:'諸費用',kind:'fixed',yen:110000,timing:'complete',preLoan:false});
+  add({id:'hozon',name:'建物の登記（保存・登録免許税＋司法書士）',cat:'諸費用',kind:'fixed',yen:Math.round(B*0.55*0.0015)+120000,timing:'complete',preLoan:false});
+
+  /* ===== ⑥ 住宅ローン・保険 ===== */
+  if (useLoan){
+    add({id:'loan_tesu',name:'ローンの事務手数料',cat:'諸費用',kind:'fixed',yen:Math.round(borrowBase*0.022),timing:'complete',preLoan:false,loanBased:true});
+    add({id:'hoshou',name:'ローンの保証料',cat:'諸費用',kind:'range',min:0,max:Math.round(borrowBase*0.02),timing:'complete',preLoan:false,loanBased:true,
+         q:'この銀行の保証料はいくらですか？（0円の銀行もあります）',why:'銀行によって0円〜借入額の2%と大きく違います',who:'b'});
+    add({id:'inshi_kin',name:'ローン契約書の印紙代',cat:'諸費用',kind:'range',min:0,max:inshi(borrowBase,'loan'),timing:'complete',preLoan:false,
+         q:'ローン契約は紙ですか、電子契約ですか？',why:'電子契約なら印紙代は0円になります',who:'b'});
+    add({id:'teitou',name:'抵当権の設定登記',cat:'諸費用',kind:'fixed',yen:Math.round(borrowBase*0.001)+70000,timing:'complete',preLoan:false,loanBased:true});
+    add({id:'tsunagi',name:'つなぎ融資の利息・手数料',cat:'諸費用',kind:'range',min:0,max:700000,timing:'jotoh',preLoan:true,
+         q:'土地代や着工金を払うとき、つなぎ融資は使えますか？利息はいくらですか？',why:'住宅ローンが入るのは引き渡しのときです。それまでの立て替えに使います',who:'b'});
+    add({id:'danshin',name:'団体信用生命保険',cat:'諸費用',kind:'note',timing:'complete',preLoan:false,
+         q:'団信の保険料は金利に含まれていますか？（がん保障などを付けると金利が上がります）',why:'多くは金利込みのため0円で計算しています',who:'b'});
+  }
+  /* 保険はローンの有無にかかわらずかかる（ローンを使う場合は火災保険が必須） */
+  add({id:'kasai',name:'火災保険（5年分）',cat:'諸費用',kind:'fixed',yen:bud(150000,280000,450000),timing:'complete',preLoan:false});
+  add({id:'jishin',name:'地震保険（5年分）',cat:'諸費用',kind:'fixed',yen:bud(80000,150000,250000),timing:'complete',preLoan:false});
+
+  /* ===== ⑦ 税金 ===== */
+  add({id:'shutoku',name:'不動産取得税',cat:'諸費用',kind:'note',timing:'after',preLoan:false,
+       q:'新築住宅の軽減を受けると不動産取得税はいくらになりますか？',why:'引き渡しの半年〜1年後に通知が来ます。軽減で0円のことも多いです',who:'c'});
+  add({id:'kotei_year',name:'固定資産税・都市計画税（毎年）',cat:'諸費用',kind:'note',timing:'after',preLoan:false,
+       q:'この家の固定資産税は、毎年いくらくらいになりますか？',why:'住んだ次の年から毎年かかります（総額には入れていません）',who:'c'});
+
+  /* ===== ⑧ 式典・近隣 ===== */
+  add({id:'jichinsai',name:'地鎮祭',cat:'式典・あいさつ',kind:'fixed',yen:bud(0,40000,60000),timing:'start',preLoan:true});
+  add({id:'joutoushiki',name:'上棟式',cat:'式典・あいさつ',kind:'fixed',yen:bud(0,100000,150000),timing:'jotoh',preLoan:true});
+  add({id:'aisatsu',name:'ご近所へのあいさつ品',cat:'式典・あいさつ',kind:'fixed',yen:15000,timing:'start',preLoan:true});
+
+  /* ===== ⑨ 引っ越し・入居 ===== */
+  add({id:'hikkoshi',name:'引っ越し費用',cat:'引っ越し・入居',kind:'fixed',yen:bud(80000,180000,300000),timing:'after',preLoan:false});
+  add({id:'kagu',name:'家具・家電',cat:'引っ越し・入居',kind:'fixed',yen:bud(500000,1500000,3000000),timing:'after',preLoan:false});
+  add({id:'net',name:'インターネットの契約・工事',cat:'引っ越し・入居',kind:'fixed',yen:30000,timing:'after',preLoan:false});
+  add({id:'zakka',name:'カーテン以外の生活用品',cat:'引っ越し・入居',kind:'fixed',yen:bud(50000,100000,150000),timing:'after',preLoan:false});
+  add({id:'chonai',name:'町内会費（年）',cat:'引っ越し・入居',kind:'fixed',yen:12000,timing:'after',preLoan:false});
+
+  /* ===== 見積範囲が「わからない」ときの確認 ===== */
+  const unk = Object.keys(A.inc).filter(k => A.inc[k]==='unknown');
+  if (unk.length && A.hasQuote === 'yes'){
+    const nm = {jiban:'地盤調査',kakunin:'確認申請',shomei:'照明',curtain:'カーテン',gaikou:'外構'};
+    add({id:'scope_q',name:'見積に入っている範囲',cat:'建物',kind:'note',timing:'contract',preLoan:false,
+         q:'この見積に、'+unk.map(k=>nm[k]).join('・')+'は入っていますか？',
+         why:'入っていない分は別にお金がかかります',who:'k'});
+  }
+
+  /* --- 実額の上書きを反映（めやす→確定） --- */
+  return items.map(it => {
+    if (Object.prototype.hasOwnProperty.call(A.ov, it.id)){
+      return Object.assign({}, it, {kind:'fixed', yen:A.ov[it.id], fixedByUser:true});
+    }
+    return it;
+  });
+}
+
+/* ---------- 集計 ---------- */
+function summarize(items){
+  let base=0, addMin=0, addMax=0, unknown=0;
+  const byCat={}, byTiming={}, pre={base:0,min:0,max:0};
+  for (const it of items){
+    const c = it.cat;
+    byCat[c] = byCat[c] || {base:0,min:0,max:0};
+    if (it.kind === 'fixed'){
+      base += it.yen; byCat[c].base += it.yen;
+      byTiming[it.timing] = (byTiming[it.timing]||0) + it.yen;
+      if (it.preLoan) pre.base += it.yen;
+    } else if (it.kind === 'range'){
+      addMin += it.min; addMax += it.max;
+      byCat[c].min += it.min; byCat[c].max += it.max;
+      unknown++;
+      if (it.preLoan){ pre.min += it.min; pre.max += it.max; }
+    } else if (it.kind === 'note'){
+      unknown++;
+    }
+  }
+  return {base, addMin, addMax, unknown, byCat, byTiming, pre};
+}
+
+/* ---------- 計算の入口（ローン基準額の2段階計算） ---------- */
+let ITEMS = [], S = null;
+function recalc(){
+  const b = borrowYen();
+  if (b){ borrowBase = b; }
+  else {
+    borrowBase = 0;
+    const tmp = summarize(buildItems());     // 1回目：ローン費用ゼロで総額を出す
+    borrowBase = tmp.base;                   // それを借入額の仮置きにする（画面に明示）
+  }
+  ITEMS = buildItems();
+  S = summarize(ITEMS);
+}
+
+/* =========================================================
+   画面の描画
+   ========================================================= */
+function render(){
+  recalc();
+  const zero = (S.addMin===0 && S.addMax===0);
+
+  /* --- ヒーロー --- */
+  $('#hero-lbl').textContent = (S.unknown===0) ? '家づくりの総費用' : 'いま金額に入っている費用';
+  $('#hero-base').textContent = fman(S.base);
+  $('#hero-band').classList.toggle('hidden', zero);
+  $('#hero-range').textContent = (S.addMin===S.addMax) ? fman(S.addMax) : (fman(S.addMin)+'〜'+fman(S.addMax));
+  $('#hero-cnt').textContent = S.unknown;
+
+  /* --- カテゴリ内訳 --- */
+  const order = ['土地','建物','付帯工事','諸費用','式典・あいさつ','引っ越し・入居'];
+  const max = Math.max(1, ...order.map(c => (S.byCat[c]?S.byCat[c].base:0)));
+  $('#brk').innerHTML = order.filter(c=>S.byCat[c]).map(c=>{
+    const v = S.byCat[c];
+    const w = Math.round(v.base/max*100);
+    const ex = v.max>0 ? `<small>＋0〜${fman(v.max)}万円の可能性</small>` : '';
+    return `<tr><td class="nm"><b>${esc(c)}</b><div class="bar"><i style="width:${w}%"></i></div></td>
+            <td class="amt">${fman(v.base)}万円${ex}</td></tr>`;
+  }).join('');
+
+  /* --- 借入額の仮置きを必ず明示する（憲法2：仮定値で計算結果のフリをしない） --- */
+  const useLoanNow = (A.loan === 'yes' || A.loan === 'unknown');
+  $('#borrow-assume').innerHTML = (useLoanNow && !borrowYen())
+    ? `※ ローンの手数料・保証料・登記の費用は、<b>借りる金額を ${fman(borrowBase)}万円と仮に置いて</b>計算しています。実際に借りる金額を「用意できるお金と比べる」に入れると、この分が正しくなります。`
+    : '';
+
+  /* --- 確認事項 --- */
+  const chks = ITEMS.filter(it => it.kind==='range' || it.kind==='note')
+    .map(it => ({...it, weight: it.kind==='range' ? (it.max-it.min) : 0}))
+    .sort((a,b) => b.weight - a.weight);
+  const top = chks.slice(0,5), rest = chks.length-top.length;
+  const whoLbl = {k:'工務店に',b:'銀行に',c:'市区町村に'};
+  $('#chk-n').textContent = top.length;
+  $('#chks').innerHTML = top.map(it=>{
+    const w = it.who || 'k';
+    const amt = it.kind==='range' ? `<div class="why">いまは 0〜${fman(it.max)}万円の幅で見ています</div>` : '';
+    return `<div class="chk"><span class="who ${w}">${whoLbl[w]||'確認'}</span>
+      <div class="qq">「${esc(it.q||it.name)}」</div>
+      <div class="why">${esc(it.why||'')}</div>${amt}</div>`;
+  }).join('') || '<p class="note">確認が必要なものはありません。</p>';
+  $('#chk-more').textContent = rest>0
+    ? `この5件ですべてではありません。ほかにも未確認：${rest}件（「金額を直す」で全部見られます）`
+    : (chks.length ? 'これで未確認はすべてです。' : '');
+
+  /* --- 用意できるお金 --- */
+  const f = A.funds, total = (f.self||0)+(f.gift||0)+(f.borrow||0);
+  if (total>0){
+    const need = S.base, needMax = S.base + S.addMax;
+    const diff = total*MAN - need, diffMax = total*MAN - needMax;
+    $('#funds-res').innerHTML = `
+      <div class="res-line"><span class="k">用意できるお金</span><span class="v num">${fmt(total)}万円</span></div>
+      <div class="res-line"><span class="k">いま計上している費用</span><span class="v num">${fman(need)}万円</span></div>
+      <div class="res-line"><span class="k">${diff>=0?'余り':'足りない金額'}</span>
+        <span class="v num ${diff>=0?'ok':'warn'}">${diff>=0?'＋':'−'}${fman(Math.abs(diff))}万円</span></div>
+      ${S.addMax>0?`<div class="res-line"><span class="k">未確認分が全部かかった場合</span>
+        <span class="v num ${diffMax>=0?'ok':'warn'}">${diffMax>=0?'＋':'−'}${fman(Math.abs(diffMax))}万円</span></div>`:''}
+      <p class="note mt16">このツールは「借りられるか」「いくらまで借りて大丈夫か」は判断しません。返済できる金額かどうかは、銀行やファイナンシャルプランナーにご相談ください。</p>`;
+  } else {
+    $('#funds-res').innerHTML = '<p class="note">3つの金額を入れると、足りるかどうかが出ます。</p>';
+  }
+
+  /* --- 月々返済 --- */
+  const bw = borrowYen();
+  $('#loan-need').classList.toggle('hidden', !!bw);
+  $('#loan-form').classList.toggle('hidden', !bw);
+  if (bw){
+    const rate = Number(A.terms.rate)||0, yrs = A.terms.years||35;
+    const bonusUnit = (A.terms.bonus||0)*MAN;
+    const bonusPrincipal = bonusUnit>0 ? Math.min(bw*0.4, bonusUnit*2*yrs*0.75) : 0;
+    const mp = pay(bw-bonusPrincipal, rate, yrs*12, 12);
+    const bp = bonusPrincipal>0 ? pay(bonusPrincipal, rate, yrs*2, 2) : 0;
+    const totalPay = mp*yrs*12 + bp*yrs*2;
+    $('#loan-res').innerHTML = `
+      <div class="res-line"><span class="k">毎月の返済</span><span class="v num">${fmt(Math.round(mp))}円</span></div>
+      ${bp>0?`<div class="res-line"><span class="k">ボーナス月の追加（年2回）</span><span class="v num">${fmt(Math.round(bp))}円</span></div>`:''}
+      <div class="res-line"><span class="k">返す総額（${yrs}年）</span><span class="v num">${fman(totalPay)}万円</span></div>
+      <div class="res-line"><span class="k">うち利息</span><span class="v num">${fman(totalPay-bw)}万円</span></div>
+      <p class="note mt16">金利が変わると返済額も変わります（変動金利の場合）。この金額は目安です。</p>`;
+  }
+
+  /* --- 支払いの順番 --- */
+  $('#pre-amt').innerHTML = fman(S.pre.base)+' 万円'
+    + (S.pre.max>0 ? ` <span style="font-size:16px;color:#B45309">＋0〜${fman(S.pre.max)}万円の可能性</span>` : '');
+  const tn = {contract:'契約のとき',settle:'土地の決済のとき',start:'着工のとき',jotoh:'上棟のとき',
+              complete:'完成・引き渡しのとき',after:'引っ越し・入居のあと'};
+  const torder = ['contract','settle','start','jotoh','complete','after'];
+  const sp = A.split;
+  const B2 = buildingYen();
+  const splitOn = (sp.contract!=null || sp.start!=null || sp.jotoh!=null);
+  const bAt = {contract:(sp.contract||0)/100*B2, start:(sp.start||0)/100*B2, jotoh:(sp.jotoh||0)/100*B2};
+  bAt.complete = B2 - bAt.contract - bAt.start - bAt.jotoh;
+  $('#tl').innerHTML = torder.filter(t => (S.byTiming[t]||0)>0 || (splitOn && bAt[t]>0)).map(t=>{
+    const other = S.byTiming[t]||0;
+    const bpart = splitOn ? (bAt[t]||0) : 0;
+    const sum = other + bpart;
+    const isPre = (t!=='complete' && t!=='after');
+    return `<div class="st" style="${isPre?'background:#F8FAFC;border-radius:8px;padding:14px 12px;':''}">
+      <div class="when">${tn[t]}</div>
+      <div class="what">${t==='complete'?'ここで住宅ローンのお金が入ります':''}</div>
+      <div class="amt num">${fman(sum)}万円 ${bpart>0?`<small>（うち建物の工事費 ${fman(bpart)}万円）</small>`:''}
+      ${!splitOn && (t==='contract'||t==='start'||t==='jotoh') ? '<small>＋建物の工事費の一部（下で割合を入れると出ます）</small>':''}</div>
+    </div>`;
+  }).join('');
+  $('#pay-split').innerHTML = `
+    <div class="btn-row">
+      ${[['contract','契約時'],['start','着工時'],['jotoh','上棟時']].map(([k,l])=>`
+        <div style="flex:1 1 120px">
+          <label style="display:block;font-size:14px;color:#64748B;font-weight:700;margin-bottom:4px">${l}</label>
+          <div class="money-in"><input type="text" inputmode="numeric" data-split="${k}" value="${sp[k]??''}" placeholder="ー" style="width:80px;font-size:18px"><span class="unit">％</span></div>
+        </div>`).join('')}
+    </div>
+    <p class="hint">よくある例：契約時10％・着工時30％・上棟時30％・引き渡し時30％。<b>必ず工務店に確認してください。</b></p>`;
+
+  /* --- 明細 --- */
+  renderDetail();
+  renderSheet();
+  save();
+}
+
+/* 元利均等返済（1回あたりの返済額） */
+function pay(principal, annualPct, n, perYear){
+  if (principal<=0 || n<=0) return 0;
+  const r = annualPct/100/perYear;
+  if (r === 0) return principal/n;
+  const p = Math.pow(1+r, n);
+  return principal*r*p/(p-1);
+}
+
+/* ---------- 明細タブ ---------- */
+let detTab = 'すべて';
+function renderDetail(){
+  const cats = ['すべて', ...Array.from(new Set(ITEMS.map(i=>i.cat)))];
+  $('#det-tabs').innerHTML = cats.map(c=>
+    `<button data-tab="${esc(c)}" aria-pressed="${c===detTab}">${esc(c)}</button>`).join('');
+  const rows = ITEMS.filter(i => detTab==='すべて' || i.cat===detTab);
+  let html = '<tr><th>費用の名前</th><th class="r">金額</th><th class="r">状態</th></tr>';
+  let cur = '';
+  for (const it of rows){
+    if (detTab==='すべて' && it.cat!==cur){ cur=it.cat; html += `<tr><td colspan="3" class="cat-h">${esc(cur)}</td></tr>`; }
+    let amt, badge;
+    if (it.kind==='fixed'){
+      amt = `<input class="ed num" type="text" inputmode="numeric" data-ov="${it.id}" value="${man(it.yen)}"> 万円`;
+      badge = it.fixedByUser ? '<span class="badge f">確定</span>'
+            : (it.id==='building' && A.hasQuote==='yes') ? '<span class="badge f">見積</span>'
+            : '<span class="badge m">めやす</span>';
+    } else if (it.kind==='range'){
+      amt = `<input class="ed num" type="text" inputmode="numeric" data-ov="${it.id}" placeholder="ー"> 万円
+             <div class="note">0〜${fman(it.max)}万円</div>`;
+      badge = '<span class="badge r">未確認</span>';
+    } else {
+      amt = `<input class="ed num" type="text" inputmode="numeric" data-ov="${it.id}" placeholder="ー"> 万円`;
+      badge = '<span class="badge r">要確認</span>';
+    }
+    html += `<tr><td>${esc(it.name)}</td><td class="amt">${amt}</td><td class="r">${badge}</td></tr>`;
+  }
+  $('#det').innerHTML = html;
+}
+
+/* ---------- 印刷用A4 ---------- */
+function renderSheet(){
+  const d = new Date();
+  $('#ps-date').textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+  $('#ps-base').textContent = fman(S.base);
+  $('#ps-range').textContent = (S.addMin===S.addMax)?fman(S.addMax):(fman(S.addMin)+'〜'+fman(S.addMax));
+  $('#ps-cnt').textContent = S.unknown;
+  $('#ps-pre').textContent = fman(S.pre.base);
+  const uln = (A.loan==='yes'||A.loan==='unknown');
+  $('#ps-assume').textContent = (uln && !borrowYen())
+    ? `ローン関係の費用は、借入額を ${fman(borrowBase)}万円と仮に置いて計算しています。`
+    : '';
+  const order = ['土地','建物','付帯工事','諸費用','式典・あいさつ','引っ越し・入居'];
+  $('#ps-brk').innerHTML = order.filter(c=>S.byCat[c]).map(c=>{
+    const v=S.byCat[c];
+    return `<tr><td>${esc(c)}${v.max>0?`<span style="color:#B45309;font-size:9pt">（＋0〜${fman(v.max)}万円の可能性）</span>`:''}</td>
+            <td class="r">${fman(v.base)} 万円</td></tr>`;
+  }).join('');
+  const chks = ITEMS.filter(it=>it.kind==='range'||it.kind==='note')
+    .map(it=>({...it,weight:it.kind==='range'?(it.max-it.min):0}))
+    .sort((a,b)=>b.weight-a.weight);
+  const top = chks.slice(0,5), rest = chks.length-top.length;
+  $('#ps-chk').innerHTML = top.map(it=>
+    `<div class="ps-li"><b>${esc(it.name)}</b>${it.kind==='range'?`（0〜${fman(it.max)}万円の幅で想定）`:'（金額に入れていません）'}<br>${esc(it.why||'')}</div>`
+  ).join('') || '<div class="ps-li">確認事項はありません。</div>';
+  $('#ps-chk-more').textContent = rest>0 ? `この5件ですべてではありません（ほかに ${rest}件）。` : '';
+  $('#ps-next').innerHTML = top.map((it,i)=>{
+    const who = {k:'工務店へ',b:'銀行へ',c:'市区町村へ'}[it.who||'k'];
+    return `<div class="ps-li">${i+1}. <b>${who}</b>「${esc(it.q||it.name)}」</div>`;
+  }).join('') || '<div class="ps-li">－</div>';
+}
+
+/* =========================================================
+   保存（localStorage・壊れたデータの3点セット）
+   ========================================================= */
+let canWrite = true;
+function save(){
+  if (!canWrite) return;
+  try { localStorage.setItem(KEY, JSON.stringify({v:1, at:Date.now(), A})); }
+  catch(e){ /* 容量超過等：画面の値はそのまま。次回起動時に前回分が残る */ }
+}
+function load(){
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch(e){ return null; }
+  if (!raw) return null;
+  try {
+    const o = JSON.parse(raw);
+    if (!o || typeof o !== 'object' || !o.A) throw new Error('shape');
+    return o;
+  } catch(e){
+    // 原本を退避 → 赤帯で知らせる → 退避できなければ書き込みを止める
+    const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+    let bk = `${KEY}_broken_${ymd}`, i = 1;
+    try {
+      while (localStorage.getItem(bk) !== null){ bk = `${KEY}_broken_${ymd}_${i++}`; }
+      localStorage.setItem(bk, raw);
+      localStorage.removeItem(KEY);
+      $('#broken-key').textContent = `退避先：${bk}`;
+      $('#mask-broken').classList.remove('hidden');
+    } catch(e2){
+      canWrite = false;
+      $('#broken-key').textContent = '退避できなかったため、このツールは保存を止めています（元のデータを消さないためです）。';
+      $('#mask-broken').classList.remove('hidden');
+    }
+    return null;
+  }
+}
+function applyState(o){ Object.assign(A, o.A); A.inc = Object.assign({jiban:null,kakunin:null,shomei:null,curtain:null,gaikou:null}, o.A.inc||{}); }
+
+/* =========================================================
+   入力UI
+   ========================================================= */
+const INC = [
+  ['jiban','地盤調査'],['kakunin','確認申請'],['shomei','照明器具'],['curtain','カーテン'],['gaikou','外構工事']
+];
+$('#inc-rows').innerHTML = INC.map(([k,l])=>`
+  <div class="inc-row">
+    <div class="nm">${l}</div>
+    <div class="choices" data-inc="${k}">
+      <button data-v="in">入っている</button>
+      <button data-v="out">入っていない</button>
+      <button data-v="unknown">？</button>
+    </div>
+  </div>`).join('');
+
+function paint(){
+  $$('[data-k]').forEach(g=>{
+    const k = g.dataset.k;
+    const v = (k==='years') ? A.terms.years : A[k];
+    g.querySelectorAll('button').forEach(b=>
+      b.setAttribute('aria-pressed', String(b.dataset.v) === String(v)));
+  });
+  $$('[data-inc]').forEach(g=>{
+    const k = g.dataset.inc;
+    g.querySelectorAll('button').forEach(b=>
+      b.setAttribute('aria-pressed', b.dataset.v === A.inc[k]));
+  });
+  $('#q2a').classList.toggle('hidden', A.hasQuote !== 'yes');
+  $('#q2b').classList.toggle('hidden', A.hasQuote !== 'no');
+  $('#q3').classList.toggle('hidden', A.land !== 'buy');
+  $('#q7').classList.toggle('hidden', A.hasQuote !== 'yes');
+  // 番号を詰める
+  let n = 3;
+  if (A.land === 'buy') n = 4; else $('#q3').classList.add('hidden');
+  $('#q4no').textContent = 'Q'+n; $('#q5no').textContent = 'Q'+(n+1);
+  $('#q6no').textContent = 'Q'+(n+2); $('#q7no').textContent = 'Q'+(n+3);
+  $('#q4t').textContent = (A.land==='rebuild') ? '今の家のほかに、こわすものはありますか？' : 'こわす建物はありますか？';
+  if (A.building!=null) $('#in-building').value = A.building;
+  if (A.landCost!=null) $('#in-land').value = A.landCost;
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button');
+  if (!b) return;
+  const g = b.closest('[data-k]');
+  if (g){
+    const k = g.dataset.k, v = b.dataset.v;
+    if (k==='tsubo') A.tsubo = Number(v);
+    else if (k==='years'){ A.terms.years = Number(v); paint(); render(); return; }
+    else A[k] = v;
+    if (k==='land' && v!=='buy') A.landCost = null;
+    paint();
+    if (!$('#scr-r').classList.contains('hidden')) render();
+    return;
+  }
+  const gi = b.closest('[data-inc]');
+  if (gi){
+    A.inc[gi.dataset.inc] = b.dataset.v;
+    paint();
+    if (!$('#scr-r').classList.contains('hidden')) render();
+    return;
+  }
+  const t = b.dataset.tab;
+  if (t){ detTab = t; renderDetail(); return; }
+});
+
+/* 数値入力 */
+function bindNum(sel, setter){
+  const el = $(sel); if (!el) return;
+  el.addEventListener('input', ()=>{ setter(numOf(el.value)); if(!$('#scr-r').classList.contains('hidden')) render(); });
+}
+bindNum('#in-building', v=>A.building=v);
+bindNum('#in-land',     v=>A.landCost=v);
+bindNum('#in-self',     v=>A.funds.self=v);
+bindNum('#in-gift',     v=>A.funds.gift=v);
+bindNum('#in-borrow',   v=>A.funds.borrow=v);
+bindNum('#in-bonus',    v=>A.terms.bonus=v);
+$('#in-rate').addEventListener('input', e=>{ A.terms.rate = e.target.value; render(); });
+
+/* 明細の上書き・支払い割合（動的要素） */
+document.addEventListener('input', e=>{
+  const ov = e.target.dataset.ov;
+  if (ov){
+    const v = numOf(e.target.value);
+    if (v===null) delete A.ov[ov]; else A.ov[ov] = v*MAN;
+    const pos = e.target.selectionStart;
+    render();
+    const again = document.querySelector(`[data-ov="${ov}"]`);
+    if (again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(_){} }
+    return;
+  }
+  const sp = e.target.dataset.split;
+  if (sp){
+    A.split[sp] = numOf(e.target.value);
+    const pos = e.target.selectionStart;
+    render();
+    const again = document.querySelector(`[data-split="${sp}"]`);
+    if (again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(_){} }
+  }
+});
+
+/* 画面遷移 */
+$('#go').addEventListener('click', ()=>{
+  if (!A.land || !A.hasQuote){ alert('Q1とQ2にお答えください。'); return; }
+  $('#scr-q').classList.add('hidden');
+  $('#scr-r').classList.remove('hidden');
+  window.scrollTo(0,0);
+  render();
+});
+$('#back').addEventListener('click', ()=>{
+  $('#scr-r').classList.add('hidden');
+  $('#scr-q').classList.remove('hidden');
+  window.scrollTo(0,0);
+});
+$('#print').addEventListener('click', ()=>window.print());
+
+/* 追加オプション */
+$('#add-opt').addEventListener('click', ()=>{
+  const on = !(A.extras.solar && A.extras.battery);
+  A.extras.solar = A.extras.battery = on;
+  $('#add-opt').textContent = on ? '太陽光・蓄電池をはずす' : '太陽光・蓄電池などを追加する';
+  render();
+});
+
+/* ファイル書き出し・読み込み */
+$('#save-file').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify({v:1, at:Date.now(), A}, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = url;
+  a.download = `資金計画_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  a.click(); URL.revokeObjectURL(url);
+});
+$('#load-file').addEventListener('click', ()=>$('#file-in').click());
+$('#file-in').addEventListener('change', e=>{
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try {
+      const o = JSON.parse(r.result);
+      if (!o || !o.A) throw new Error('shape');
+      applyState(o); paint(); render();
+      alert('読み込みました。');
+    } catch(err){ alert('このファイルは読み込めませんでした。書き出したファイルを選んでください。'); }
+  };
+  r.readAsText(f);
+  e.target.value = '';
+});
+
+/* データ削除（赤リンク＋2段階確認） */
+$('#wipe').addEventListener('click', ()=>{ $('#mask-wipe').classList.remove('hidden'); $('#wipe-cancel').focus(); });
+$('#wipe-cancel').addEventListener('click', ()=>$('#mask-wipe').classList.add('hidden'));
+$('#wipe-ok').addEventListener('click', ()=>{
+  try { localStorage.removeItem(KEY); } catch(e){}
+  location.reload();
+});
+$('#broken-ok').addEventListener('click', ()=>$('#mask-broken').classList.add('hidden'));
+
+/* 起動 */
+(function boot(){
+  const saved = load();
+  if (saved){
+    const d = new Date(saved.at||Date.now());
+    $('#resume-when').textContent = `前回の保存：${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    $('#mask-resume').classList.remove('hidden');
+    $('#btn-resume').addEventListener('click', ()=>{
+      applyState(saved); $('#mask-resume').classList.add('hidden');
+      paint();
+      $('#scr-q').classList.add('hidden'); $('#scr-r').classList.remove('hidden');
+      render();
+    });
+    $('#btn-fresh').addEventListener('click', ()=>{
+      try { localStorage.removeItem(KEY); } catch(e){}
+      $('#mask-resume').classList.add('hidden'); paint();
+    });
+  }
+  paint();
+})();
+</script>
+</body>
+</html>

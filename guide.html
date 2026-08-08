@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使い方ガイド｜資金計画まるみえシート｜HEALTH ARCHI</title>
+<style>
+:root{--navy:#1B2B4B;--orange:#F08300;--orange-btn:#C85400;--s50:#F8FAFC;--s200:#E2E8F0;--s500:#64748B;--s700:#334155;--s800:#1E293B;--amber:#B45309;--red:#B91C1C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;background:var(--s50);color:var(--s800);font-size:18px;line-height:1.7}
+.hd{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hd .logo{font-size:18px;font-weight:700}.hd .logo em{color:var(--orange);font-style:normal}
+.hd .logo span{font-weight:400;opacity:.9;font-size:16px}
+.hd a{color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:0 14px;font-size:14px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(16,24,40,.06);margin-bottom:24px}
+h1{font-size:24px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:12px}
+h2{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:12px}
+h3{font-size:18px;font-weight:700;color:var(--navy);margin:24px 0 8px}
+p{margin-bottom:12px}
+ol,ul{margin:0 0 12px 1.3em}
+li{margin-bottom:8px}
+.step{border-top:1px solid var(--s200);padding:24px 0}
+.step:first-of-type{border-top:none;padding-top:0}
+.step .n{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px;margin-bottom:8px}
+.note{font-size:14px;color:var(--s500)}
+.tip{background:var(--s50);border-radius:8px;padding:16px;margin:16px 0}
+.tip b{color:var(--navy)}
+.warn{background:#FEF3C7;border-radius:8px;padding:16px;margin:16px 0;color:#78350F}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:12px}
+th{text-align:left;font-size:14px;color:var(--s500);padding:8px 4px;border-bottom:2px solid var(--s200)}
+td{padding:10px 4px;border-bottom:1px solid var(--s200);vertical-align:top}
+.back{display:inline-block;background:var(--orange-btn);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:14px 24px;min-height:48px}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="logo">HEALTH <em>ARCHI</em> <span>｜使い方ガイド</span></div>
+  <a href="index.html">🏠 ツール本体へ戻る</a>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h1>資金計画まるみえシートの使い方</h1>
+    <p>家づくりでかかるお金は、建物の工事費だけではありません。土地・登記・銀行の手数料・印紙代・外構・保険・引っ越しまで、<b>全部で60近くの費用</b>がかかります。</p>
+    <p>このツールは、その全部を裏側で計算します。あなたが答えるのは<b>7つの質問だけ</b>。3分で終わります。</p>
+    <div class="tip">
+      <b>大事なこと：</b>金額はすべて<b>全国的なめやす</b>です。特定の工務店の価格ではありません。見積が出ている費用は、あとから実際の金額に入れ替えられます。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>使い方（3分）</h2>
+
+    <div class="step">
+      <span class="n">STEP 1</span>
+      <h3>7つの質問に答える</h3>
+      <p>順番に選んでいくだけです。<b>わからない質問には「わからない」を選んでかまいません。</b>その分は「まだ確認できていないお金」として、あとで確認事項に出てきます。</p>
+      <ul>
+        <li>土地はこれから買うのか、持っているのか、建て替えか</li>
+        <li>建物の見積（税込の総額）。まだなければ「広さ」を選べば仮に計算します</li>
+        <li>こわす建物・下水道・住宅ローンの有無</li>
+        <li>見積に入っているもの（地盤調査・確認申請・照明・カーテン・外構）</li>
+      </ul>
+      <div class="warn">
+        最後の質問がいちばん大切です。<b>同じお金を2回数えないため</b>の質問です。見積書を見ながら答えると正確になります。わからなければ「？」でかまいません。
+      </div>
+      <p>答え終わったら、オレンジの<b>「計算する」</b>を押します。</p>
+    </div>
+
+    <div class="step">
+      <span class="n">STEP 2</span>
+      <h3>結果を見る</h3>
+      <p>いちばん上に、大きく2つの数字が出ます。</p>
+      <table>
+        <tr><th>表示</th><th>意味</th></tr>
+        <tr><td><b>いま金額に入っている費用</b></td><td>今わかっている情報で計算した金額です</td></tr>
+        <tr><td><b>このほかにかかる可能性のある費用</b></td><td>まだ調べていない分（地盤の補強など）の幅です</td></tr>
+        <tr><td><b>金額が確認できていないもの ○件</b></td><td>誰かに聞かないと決まらないものの件数です</td></tr>
+      </table>
+      <p>この3つはセットで見てください。<b>上の数字だけを「総額」と思わないこと</b>が、あとで「聞いていない費用が出てきた」を防ぐいちばんの近道です。</p>
+    </div>
+
+    <div class="step">
+      <span class="n">STEP 3</span>
+      <h3>「最初に確認する5件」を持って打ち合わせへ</h3>
+      <p>誰に何と聞けばいいかを、そのまま読める言葉にしてあります。工務店・銀行・市区町村ごとに分かれています。</p>
+      <p>5件は「金額の幅が大きい順」です。<b>この5件だけで全部ではありません</b>。残りの件数も下に出ています。</p>
+    </div>
+
+    <div class="step">
+      <span class="n">STEP 4</span>
+      <h3>必要なら、もっと詳しく見る</h3>
+      <table>
+        <tr><th>開くところ</th><th>できること</th></tr>
+        <tr><td>用意できるお金と比べる</td><td>貯金・親からの援助・借りる金額を入れると、足りるか足りないかが出ます</td></tr>
+        <tr><td>毎月の返済額を見る</td><td>金利と年数を入れると、毎月いくら返すかが出ます</td></tr>
+        <tr><td>お金を払う順番を見る</td><td>いつ・いくら払うか。<b>住宅ローンのお金が入るのは引き渡しのとき</b>だとわかります</td></tr>
+        <tr><td>金額を直す・内訳を見る</td><td>実際の見積が出たら金額を入れ替えます。「めやす」が「確定」に変わります</td></tr>
+      </table>
+    </div>
+
+    <div class="step">
+      <span class="n">STEP 5</span>
+      <h3>A4で印刷して持ち帰る</h3>
+      <p>オレンジの<b>「A4で印刷する」</b>を押すと、印刷画面が出ます。紙は3つのまとまりだけです。</p>
+      <ol>
+        <li>いま分かっている金額</li>
+        <li>まだ金額に入っていない確認事項</li>
+        <li>次に確認すること（そのまま聞ける質問文）</li>
+      </ol>
+      <p class="note">PDFで保存したいときは、印刷画面の「送信先」で「PDFに保存」を選んでください。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>よくある質問</h2>
+
+    <h3>入力した内容はどこかに送られますか？</h3>
+    <p><b>送られません。</b>このツールは、あなたが使っている端末（パソコン・スマホ）の中だけで計算しています。インターネットにデータを送る仕組みは入っていません。</p>
+
+    <h3>別のお客様の分を始めたいのですが</h3>
+    <p>ツールを開いたときに<b>「新しく始める」</b>を選んでください。前の内容は消えます。念のため、消す前に「ファイルに書き出す」で保存しておくと安心です。</p>
+
+    <h3>打ち合わせで入れた内容を、家のスマホでも見たい</h3>
+    <p>結果画面の下にある<b>「ファイルに書き出す」</b>を押すとファイルが1つ保存されます。そのファイルをスマホに送って、スマホ側で<b>「ファイルから読み込む」</b>を押してください。</p>
+
+    <h3>データを消したいとき</h3>
+    <p>結果画面の右下、赤い文字の<b>「この端末からデータを消して終わる」</b>を押してください。確認画面が出てから消えます。</p>
+
+    <h3>「借りられるかどうか」は分かりますか？</h3>
+    <p><b>分かりません。</b>このツールは、必要なお金を見えるようにするためのものです。いくらまで借りられるか・返していけるかは、銀行やファイナンシャルプランナーにご相談ください。</p>
+
+    <h3>金額はどれくらい正確ですか？</h3>
+    <p>2026年時点の全国的なめやすです。地域や工務店・銀行によって変わります。<b>実際の見積・銀行からの提示が出たら、「金額を直す」で入れ替えてください。</b>入れ替えるほど、あなたの家の本当の金額に近づきます。</p>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <a class="back" href="index.html">ツール本体へ戻る</a>
+    <p class="note" style="margin-top:16px">提供：HEALTH ARCHI（<a href="https://healtharchi.com/" style="color:#1B2B4B">healtharchi.com</a>）</p>
+  </div>
+</div>
+</body>
+</html>
